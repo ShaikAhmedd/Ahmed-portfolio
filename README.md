@@ -1,6 +1,7 @@
 # Mohammed Shaik Ahmed — Portfolio
 
 A responsive portfolio built with HTML, CSS and vanilla JavaScript. It includes the main portfolio and a separate `what-i-learned.html` page.
+The shared `script.js` powers the gooey desktop navigation, mobile menu, and scroll reveals.
 
 ## Run locally
 Open `index.html` in a browser. Use the **What I’ve Learned** navigation link to visit the learning page.
