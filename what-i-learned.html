@@ -11,19 +11,41 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-<header>
+<header class="site-header">
   <div class="wrap">
     <nav aria-label="Main navigation">
       <a class="brand" href="index.html#home">AHMED<span>.</span></a>
-      <button class="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
-      <div class="navlinks">
-        <a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects">Projects</a>
-        <a href="index.html#experience">Experience</a><a href="what-i-learned.html" aria-current="page">What I’ve Learned</a><a href="index.html#education">Education</a><a href="index.html#contact">Contact</a>
-      </div>
+      <button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu">
+        <span class="menu-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+      </button>
       <a class="nav-cta" href="index.html#resume">Resume ↗</a>
     </nav>
   </div>
 </header>
+<div class="menu-layers" aria-hidden="true"><span></span><span></span><span></span></div>
+<button class="menu-scrim" type="button" aria-label="Close navigation menu" aria-hidden="true" tabindex="-1"></button>
+<aside class="site-menu" id="site-menu" aria-label="Site navigation" aria-hidden="true" inert tabindex="-1">
+  <div class="site-menu-inner">
+    <p class="site-menu-heading mono">Explore / 2026</p>
+    <nav aria-label="Site menu">
+      <ol class="site-menu-links">
+        <li><a href="index.html#about"><span>About</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="index.html#skills"><span>Skills</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="index.html#projects"><span>Projects</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="index.html#experience"><span>Experience</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="what-i-learned.html" aria-current="page"><span>What I’ve Learned</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="index.html#education"><span>Education</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="index.html#contact"><span>Contact</span><span aria-hidden="true">↗</span></a></li>
+      </ol>
+    </nav>
+    <div class="site-menu-socials">
+      <span class="mono">Find me</span>
+      <a href="https://www.linkedin.com/in/shaik-ahmed-b1a352246/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      <a href="https://github.com/ShaikAhmedd" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </div>
+</aside>
 
 <main>
   <section class="learning-hero">
@@ -149,9 +171,31 @@
 <footer><div class="wrap footer-inner"><div>© 2026 Mohammed Shaik Ahmed</div><span>Designed with clarity. Built with curiosity.</span><a href="index.html#home">Back to portfolio ↑</a></div></footer>
 <script>
   const menuButton=document.querySelector('.menu');
-  const navLinks=document.querySelector('.navlinks');
-  menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));});
-  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+  const siteMenu=document.querySelector('.site-menu');
+  const menuScrim=document.querySelector('.menu-scrim');
+  const setMenuOpen=open=>{
+    document.body.classList.toggle('menu-open',open);
+    menuButton.setAttribute('aria-expanded',String(open));
+    menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+    menuButton.querySelector('.menu-label').textContent=open?'Close':'Menu';
+    siteMenu.setAttribute('aria-hidden',String(!open));
+    siteMenu.inert=!open;
+    menuScrim.setAttribute('aria-hidden',String(!open));
+    menuScrim.tabIndex=open?0:-1;
+    if(open){
+      siteMenu.scrollTop=0;
+      siteMenu.focus({preventScroll:true});
+    }
+  };
+  menuButton.addEventListener('click',()=>setMenuOpen(menuButton.getAttribute('aria-expanded')!=='true'));
+  menuScrim.addEventListener('click',()=>{setMenuOpen(false);menuButton.focus();});
+  siteMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenuOpen(false)));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
