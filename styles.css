@@ -132,6 +132,115 @@ section {
   align-items: center;
 }
 
+.learning-hero {
+  padding: 104px 0 112px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.learning-hero .eyebrow {
+  color: var(--line);
+}
+
+.learning-hero h1 {
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.learning-hero h1 span {
+  display: inline;
+  color: var(--accent);
+}
+
+.learning-intro {
+  max-width: 680px;
+  margin: 0 0 30px;
+  color: var(--line);
+  font-size: 1.08rem;
+}
+
+.learning-content {
+  min-height: 60vh;
+}
+
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.learning-card {
+  padding: 28px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.learning-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(20, 33, 61, .08);
+}
+
+.learning-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.learning-card-top span:last-child {
+  color: var(--accent);
+  text-align: right;
+}
+
+.learning-card h3 {
+  margin: 24px 0 10px;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -.04em;
+}
+
+.learning-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.learning-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.learning-list li {
+  position: relative;
+  padding: 9px 0 9px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: .82rem;
+}
+
+.learning-list li::before {
+  position: absolute;
+  top: 17px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.learning-card-highlight {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.learning-card-highlight p {
+  color: var(--line);
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1.25fr .75fr;
@@ -838,6 +947,18 @@ footer {
 
   .hero-grid {
     gap: 50px;
+  }
+
+  .learning-hero {
+    padding: 76px 0;
+  }
+
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .learning-card {
+    padding: 24px;
   }
 
   .portrait-wrap {
