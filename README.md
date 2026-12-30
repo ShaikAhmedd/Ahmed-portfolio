@@ -39,6 +39,8 @@ JavaScript (Vanilla) — Interactive mobile menu toggle and smooth section navig
    A serverless event registration and management platform built on AWS.
 2. AWS 3-Tier Architecture
    Scalable, high-availability cloud infrastructure separating presentation, application, and database tiers.
+3. [Kite Lookbook](https://github.com/ShaikAhmedd/kite-lookbook)
+   A lookbook-style web project. See the repository for implementation details.
 
 ---
 
